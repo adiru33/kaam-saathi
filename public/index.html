@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="कामसाथी — अपने इलाके में काम खोजें और भरोसेमंद कामगारों से जुड़ें।">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>कामसाथी — आपके इलाके का काम, आपके लोगों के साथ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="live-dot"></span><span data-i18n="freeNote">कामसाथी समुदाय के लिए मुफ़्त है</span><span class="announcement-en" data-i18n="localNote">पास के लोगों से, सीधे जुड़ें</span></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="कामसाथी home"><span class="brand-mark">क</span><span><strong>कामसाथी</strong><small>KAAMSAATHI</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#workers" data-i18n="navWorkers">कामगार खोजें</a>
+      <a href="#jobs" data-i18n="navJobs">स्थानीय काम</a>
+      <a href="#stories" data-i18n="navStories">काम की कहानियाँ</a>
+    </nav>
+    <div class="header-actions">
+      <label class="language-switch"><span aria-hidden="true">文</span><select id="language" aria-label="Language"><option value="hi">हिन्दी</option><option value="en">English</option></select></label>
+      <button class="button button-dark header-join" data-open="choose" data-i18n="join">जुड़ें</button>
+      <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-icon">✳</span><span data-i18n="heroEyebrow">अपने शहर का अपना कामकाज नेटवर्क</span></div>
+        <h1 data-i18n="heroTitle">काम पास में।<br><em>भरोसा साथ में।</em></h1>
+        <p class="hero-description" data-i18n="heroText">ड्राइवर, बढ़ई, इलेक्ट्रीशियन, दर्ज़ी और कई हुनरमंद लोग — अपने ही इलाके में खोजें या अपना काम साझा करें।</p>
+        <div class="hero-actions">
+          <a class="button button-dark button-large" href="#workers"><span data-i18n="findWorker">कामगार खोजें</span><span class="button-arrow">↗</span></a>
+          <button class="button button-outline button-large" data-open="choose"><span data-i18n="joinAsWorker">काम के लिए जुड़ें</span><span class="button-arrow">＋</span></button>
+        </div>
+        <div class="hero-trust"><div class="avatar-stack"><span>र</span><span>स</span><span>अ</span><span>+</span></div><span data-i18n="communityLine">आपके जैसे लोगों का स्थानीय समुदाय</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of local community workers">
+        <div class="art-sun"></div><div class="art-window"></div>
+        <div class="art-building building-back"><span></span><span></span><span></span></div>
+        <div class="art-building building-front"><span></span><span></span><span></span><span></span></div>
+        <div class="art-plant"><i></i><i></i><i></i><b></b></div>
+        <div class="worker-illustration"><div class="worker-hair"></div><div class="worker-head"><i></i><i></i><b></b></div><div class="worker-neck"></div><div class="worker-body"><span class="tool">⌁</span></div><div class="worker-arm"></div></div>
+        <div class="art-label label-nearby"><span class="label-pin">⌖</span><span><b data-i18n="nearYou">आपके पास</b><small>NEAR YOUR AREA</small></span></div>
+        <div class="art-label label-trust"><span class="trust-check">✓</span><span><b data-i18n="inPersonCheck">मिलकर जाँच</b><small data-i18n="verifiedCommunity">समुदाय से सत्यापन</small></span></div>
+        <div class="art-sticker">काम<br>का<br>सम्मान <span>✳</span></div>
+      </div>
+      <div class="hero-bottom"><span>01 / <b data-i18n="heroStep">रोज़गार और भरोसे के लिए</b></span><span>EST. FOR COMMUNITY · भारत</span></div>
+    </section>
+
+    <section class="quick-search" aria-label="Find local workers">
+      <div class="search-intro"><span class="search-icon">⌕</span><div><strong data-i18n="searchTitle">आपको किस काम के लिए मदद चाहिए?</strong><small data-i18n="searchSub">अपने इलाके के हुनरमंद लोगों को खोजें</small></div></div>
+      <label class="search-field"><span>⌖</span><input id="area-search" type="search" placeholder="इलाका या पिन कोड" data-placeholder="areaPlaceholder" aria-label="Area or PIN code"></label>
+      <label class="search-field skill-field"><span>✳</span><select id="skill-search" aria-label="Work category"><option value="" data-i18n="allSkills">सभी काम</option></select></label>
+      <button class="button button-dark search-button" id="search-button"><span data-i18n="search">खोजें</span><span>↗</span></button>
+    </section>
+
+    <section class="section workers-section" id="workers">
+      <div class="section-heading">
+        <div><span class="section-kicker" data-i18n="workerKicker">आपके आस-पास</span><h2 data-i18n="workerTitle">हुनरमंद लोग, <em>यहीं पास में</em></h2></div>
+        <button class="text-link" id="clear-filters"><span data-i18n="seeAll">सभी देखें</span> <span>↗</span></button>
+      </div>
+      <div class="chip-row" id="skill-chips" aria-label="Filter by skill"></div>
+      <div id="worker-grid" class="worker-grid"></div>
+      <div class="empty-state hidden" id="worker-empty"><div>⌕</div><h3 data-i18n="noWorkers">इस खोज में कोई कामगार नहीं मिला</h3><p data-i18n="noWorkersHint">इलाका बदलकर देखें या किसी कामगार को समुदाय से जुड़ने के लिए बुलाएँ।</p><button class="button button-outline" data-open="worker" data-i18n="registerWorker">कामगार के रूप में जुड़ें</button></div>
+    </section>
+
+    <section class="match-section" id="helper">
+      <div class="match-copy"><span class="section-kicker light-kicker"><span class="sparkle">✳</span> <span data-i18n="helperKicker">स्थानीय मिलान सहायक</span></span><h2 data-i18n="helperTitle">बताइए क्या चाहिए।<br><em>हम रास्ता दिखाएँगे।</em></h2><p data-i18n="helperText">इलाका और काम बताइए — यह सहायक कामसाथी की स्थानीय सूची में से मेल खाते लोगों को ढूँढ़ेगा।</p><div class="offline-note"><span>◎</span><span data-i18n="offlineNote">यहाँ सुझाव इसी सूची से मिलते हैं। कोई बाहरी AI सेवा या इंटरनेट कनेक्शन ज़रूरी नहीं।</span></div></div>
+      <div class="chat-card">
+        <div class="chat-top"><div class="bot-avatar">✳</div><div><b data-i18n="botName">कामसाथी मददगार</b><small><span class="live-dot"></span><span data-i18n="localDirectory">स्थानीय सूची से जुड़ा</span></small></div><span class="chat-menu">•••</span></div>
+        <div class="chat-messages" id="chat-messages"><div class="message bot-message" data-i18n="botWelcome">नमस्ते! बताइए आपको कौन-सा काम और किस इलाके में चाहिए?</div><div class="suggestion-row"><button class="suggestion" data-prompt="मेरे पास बढ़ई चाहिए">“मेरे पास बढ़ई चाहिए”</button><button class="suggestion" data-prompt="ड्राइवर चाहिए इंदिरानगर में">“ड्राइवर चाहिए, इंदिरानगर”</button></div></div>
+        <form class="chat-input" id="chat-form"><input id="chat-query" type="text" placeholder="यहाँ लिखें…" data-placeholder="chatPlaceholder" aria-label="Describe the work you need"><button type="submit" aria-label="Find a match">↗</button></form>
+        <div class="chat-footer"><span>✳</span> <span data-i18n="communityAssist">समुदाय की सूची से मिलान</span></div>
+      </div>
+    </section>
+
+    <section class="jobs-section" id="jobs">
+      <div class="section-heading">
+        <div><span class="section-kicker" data-i18n="jobKicker">नया काम, नया मौका</span><h2 data-i18n="jobTitle">आपके इलाके <em>का काम</em></h2></div>
+        <button class="button button-outline" data-open="hirer"><span data-i18n="postWork">काम बताएं</span><span class="button-arrow">＋</span></button>
+      </div>
+      <div class="job-layout"><div class="jobs-list" id="jobs-list"></div><aside class="job-aside"><div class="aside-illustration"><span class="sun">✳</span><div class="toolbox">▰</div><div class="plant"><i></i><i></i><i></i><b></b></div></div><div class="aside-copy"><span data-i18n="lookingForWork">काम ढूँढ़ रहे हैं?</span><h3 data-i18n="joinWorkersTitle">अपना हुनर<br>लोगों तक पहुँचाएँ।</h3><p data-i18n="joinWorkersText">अपनी प्रोफ़ाइल बनाएँ, अपना काम साझा करें और अपने इलाके के लोगों से जुड़ें।</p><button class="text-link" data-open="worker"><span data-i18n="createProfile">प्रोफ़ाइल बनाएँ</span> <span>↗</span></button></div></aside></div>
+    </section>
+
+    <section class="stories-section" id="stories">
+      <div class="section-heading"><div><span class="section-kicker" data-i18n="storyKicker">काम की पहचान</span><h2 data-i18n="storyTitle">हुनर के <em>अपने किस्से</em></h2></div><button class="text-link" data-open="story"><span data-i18n="shareWork">अपना काम साझा करें</span> <span>＋</span></button></div>
+      <div class="story-grid" id="story-grid"></div>
+    </section>
+
+    <section class="trust-section" id="verification"><div class="trust-mark">✓</div><div><span class="section-kicker" data-i18n="trustKicker">भरोसा, मिलकर बनता है</span><h2 data-i18n="trustTitle">पहचान की जाँच <em>आमने-सामने।</em></h2><p data-i18n="trustText">कामसाथी पर स्थानीय समुदाय का भरोसेमंद सदस्य आपसे मिलकर फोन नंबर और काम की जानकारी की पुष्टि कर सकता है। हम आधार नंबर या पहचान पत्र की तस्वीर नहीं माँगते। नई प्रोफ़ाइल जाँच पूरी होने तक “जाँच बाकी” दिखाती है।</p></div><div class="trust-step"><span>01</span><b data-i18n="trustStep1">इलाके के समन्वयक से मिलें</b><small data-i18n="trustStep1Sub">किसी भरोसेमंद स्थानीय संस्था के ज़रिए</small></div><div class="trust-step"><span>02</span><b data-i18n="trustStep2">फोन और हुनर की पुष्टि</b><small data-i18n="trustStep2Sub">बातचीत और काम के नमूने के साथ</small></div></section>
+
+    <section class="cta-band"><div><span class="section-kicker light-kicker" data-i18n="ctaKicker">आपका हुनर मायने रखता है</span><h2 data-i18n="ctaTitle">आज ही अपने समुदाय<br>से जुड़ें।</h2></div><div><p data-i18n="ctaText">अपनी जानकारी साझा करें, स्थानीय काम पाएँ या किसी हुनरमंद पड़ोसी से जुड़ें।</p><button class="button button-light" data-open="choose"><span data-i18n="joinToday">कामसाथी से जुड़ें</span><span class="button-arrow">↗</span></button></div><span class="cta-sun">✳</span></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">क</span><span><strong>कामसाथी</strong><small>KAAMSAATHI</small></span></a><p data-i18n="footerLine">स्थानीय हुनर और काम — सीधे आपके समुदाय में।</p><a class="text-link" href="admin.html">समन्वयक लॉगिन / Coordinator sign in ↗</a><span>© 2026 KAAMSAATHI · <span data-i18n="freeFooter">समुदाय के लिए मुफ़्त</span></span></footer>
+
+  <dialog id="join-dialog" class="dialog"><div class="dialog-shell"><button class="dialog-close" data-close aria-label="Close dialog">×</button><div id="dialog-content"></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
