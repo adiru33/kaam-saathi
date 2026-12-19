@@ -4,5 +4,11 @@ verify_jwt = false
 [functions.resolve-contact]
 verify_jwt = false
 
+[functions.submit-inquiry]
+verify_jwt = false
+
+[functions.merchant-portal]
+verify_jwt = true
+
 [functions.admin-review]
 verify_jwt = true
