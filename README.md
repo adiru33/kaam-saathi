@@ -4,13 +4,15 @@ A Hindi-first community work platform for India. Workers can list their skills, 
 
 ## What is included
 
-- Responsive Hindi and English interface, worker directory, job board, completed-work gallery, phone contact, and local matching chat helper.
+- Responsive Hindi and English interface, worker directory, job board, completed-work gallery, vendor login/profile, private inquiry inbox, WhatsApp handoff, and local matching chat helper.
 - Local demo mode that works without a backend and stores sample/user-entered data only in that browser.
 - Shared listing backend using Supabase Postgres and Edge Functions. New worker and hirer listings stay private until a local coordinator checks the person in person and approves them.
 - Coordinator page at `public/admin.html`, protected by Supabase email/password sign-in and an explicit coordinator allowlist.
 - Phone numbers are excluded from public directory reads. The contact function returns a number only after a user taps Contact and rate-limits requests.
 - Cloudflare Turnstile on public submissions, IP-hash rate limits, honeypot field, and no Aadhaar or ID-photo collection.
 - PWA app shell and Cloudflare Pages headers.
+
+Vendors create an account at account.html, submit a worker profile for in-person review, and read private buyer inquiries from their dashboard. A buyer inquiry is stored before a prefilled click-to-chat WhatsApp link opens; this uses WhatsApp links and does not require the WhatsApp Business API.
 
 The chat helper searches the local directory with Hindi and English skill names. It does not send people’s details to an AI company or use a paid AI API.
 
@@ -41,6 +43,8 @@ You need your own free GitHub, Cloudflare, Supabase, and Cloudflare Turnstile ac
 
    You can also run `supabase/migrations/20261219000100_kaamsaathi.sql` in the Supabase SQL Editor.
 
+If using the Supabase SQL Editor instead of db push, apply both migration files in timestamp order.
+
 3. From the project API settings, copy the project URL and **publishable** key into `public/supabase-config.js`. The publishable key is meant for the browser; never put a secret or service-role key there.
 
 ### 2. Turn on spam protection
@@ -62,10 +66,12 @@ From the repository folder:
 ```sh
 npx supabase functions deploy submit-listing
 npx supabase functions deploy resolve-contact
+npx supabase functions deploy submit-inquiry
+npx supabase functions deploy merchant-portal
 npx supabase functions deploy admin-review
 ```
 
-The function settings in `supabase/config.toml` allow only the two public endpoints to be called without a signed-in user. The coordinator endpoint requires a valid Supabase Auth session.
+The function settings in `supabase/config.toml` allow the public listing, contact and inquiry endpoints without a signed-in user. The vendor portal and coordinator endpoint require a valid Supabase Auth session.
 
 ### 4. Add a trusted coordinator
 
@@ -88,10 +94,12 @@ The function settings in `supabase/config.toml` allow only the two public endpoi
 
 The static site is public to visitors. Do not put private keys, real phone numbers, or real user data in the repository. Pushes to the selected branch deploy automatically.
 
+Vendor profiles use Supabase email/password sign-in. If email confirmation is enabled, new users confirm their email before signing in. New vendor profiles remain pending until a coordinator checks them in person. When a buyer sends an inquiry, the private inbox record is saved first, then a prefilled WhatsApp chat opens. No WhatsApp Business API is required.
+
 ## Product and safety limits
 
 - Community verification is human and in person. The software never treats a submitted phone number as verified by itself.
-- Phone contact is shown only after an explicit Contact action, but recipients can still save or share it. Ask users for clear consent and provide a trusted person for complaints/removal requests.
+- Phone contact is used only after an explicit message action. Inquiry names, phone numbers and messages are private to the vendor inbox, but recipients can still save or share them. Ask users for clear consent and provide a trusted person for complaints/removal requests.
 - There is no paid SMS OTP, because free SMS delivery is not reliable or truly free at public scale. Coordinators verify the phone by meeting/calling the person.
 - The AI-style helper is a transparent local search, not a hosted AI model.
 - Supabase’s free service may pause after low activity, and its quotas/terms can change. Do not use this free setup for emergency services or as the only way someone can find work.
