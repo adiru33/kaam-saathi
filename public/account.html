@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="कामसाथी पर अपना कामगार प्रोफ़ाइल और नए संदेश देखें।">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>विक्रेता खाता — कामसाथी</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .portal-main{max-width:1050px;margin:0 auto;padding:56px 24px 90px}
+    .portal-intro{max-width:680px;margin-bottom:28px}.portal-intro h1{font:800 clamp(32px,5vw,52px)/1.13 var(--display);letter-spacing:-.05em;margin:12px 0}.portal-intro p{max-width:590px;color:var(--muted);font-size:14px;line-height:1.8}
+    .portal-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;box-shadow:var(--shadow)}
+    .portal-card h2{font:800 22px var(--display);letter-spacing:-.04em;margin:0 0 8px}.portal-muted{color:var(--muted);font-size:12px;line-height:1.7}
+    .portal-tabs{display:flex;gap:8px;margin:18px 0}.portal-tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;color:var(--muted);font-size:11px;font-weight:700}.portal-tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+    .portal-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.portal-field{display:flex;flex-direction:column;gap:6px}.portal-field.full{grid-column:1/-1}.portal-field label{font-size:10px;font-weight:700;color:#53635a}.portal-field input,.portal-field select,.portal-field textarea{width:100%;border:1px solid #dfe5dd;border-radius:5px;padding:11px 12px;font-size:12px;background:white;color:var(--ink)}.portal-field textarea{min-height:100px;resize:vertical}
+    .portal-note{min-height:22px;color:#62765d;font-size:11px;line-height:1.6;margin:12px 0}.portal-error{color:#a33d30}.portal-warn{background:#fff4df;border:1px solid #f0dfbd;color:#775a2b;padding:13px 15px;border-radius:6px;font-size:12px;line-height:1.7;margin-bottom:18px}
+    .portal-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}.portal-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.portal-topline small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.portal-profile-status{border-radius:99px;padding:6px 10px;background:#f2f4ef;color:#66756d;font-size:10px;font-weight:700}.portal-profile-status.approved{background:#e8f1da;color:#5c773c}.portal-profile-status.pending{background:#fff0d7;color:#946721}.portal-inbox-empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;background:#f8faf6;border-radius:6px}.inquiry-card{border:1px solid var(--line);border-radius:7px;padding:14px;margin-top:10px}.inquiry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.inquiry-head h3{font-size:13px;margin:0 0 4px}.inquiry-time{color:var(--muted);font-size:10px}.inquiry-new{font-size:9px;background:#edf3e5;color:var(--green);border-radius:99px;padding:5px 8px;font-weight:700}.inquiry-message{font-size:12px;line-height:1.7;color:#506157;white-space:pre-wrap;margin:12px 0}.inquiry-phone{font-size:11px;color:#607066}.inquiry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.inquiry-actions a,.inquiry-actions button{border:1px solid #dfe5dd;background:#fff;padding:7px 9px;border-radius:4px;font-size:10px;font-weight:700;color:var(--green)}.portal-footer{border-top:1px solid var(--line);padding:18px 24px;text-align:center;color:var(--muted);font-size:10px}
+    @media(max-width:760px){.portal-main{padding:38px 18px 60px}.portal-layout{grid-template-columns:1fr}.portal-card{padding:21px}.portal-form{grid-template-columns:1fr}.portal-field.full{grid-column:1}.portal-topline{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="announcement"><span class="live-dot"></span><span>विक्रेता खाता · Vendor account</span><span class="announcement-en">आपके संदेश और काम की प्रोफ़ाइल</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="कामसाथी home"><span class="brand-mark">क</span><span><strong>कामसाथी</strong><small>KAAMSAATHI</small></span></a>
+    <a class="text-link" href="index.html">← स्थानीय सूची / Back to directory</a>
+  </header>
+  <main class="portal-main">
+    <section class="portal-intro">
+      <span class="section-kicker">WORKER & LOCAL VENDOR PORTAL</span>
+      <h1>अपना काम दिखाएँ।<br><em>नए संदेश पाएँ।</em></h1>
+      <p>खाता बनाकर अपनी कामगार प्रोफ़ाइल सँभालें। कोई पड़ोसी आपके काम में रुचि दिखाए, तो उसका संदेश यहाँ दिखेगा और WhatsApp पर भी भेजा जा सकता है।</p>
+    </section>
+
+    <div id="setup-warning" class="portal-warn hidden">साझा खाते खोलने के लिए साइट व्यवस्थापक को README के Supabase सेटअप और नई migrations लागू करनी होंगी। / Shared accounts need the Supabase setup and migrations from the README.</div>
+
+    <section id="auth-panel" class="portal-card">
+      <span class="section-kicker">VENDOR SIGN IN</span>
+      <h2 id="auth-title">अपने खाते में आएँ</h2>
+      <p class="portal-muted">ईमेल और पासवर्ड से साइन इन करें या नया खाता बनाएँ। खाते की पुष्टि ईमेल से हो सकती है।</p>
+      <div class="portal-tabs" role="group" aria-label="Account action">
+        <button type="button" id="mode-signin" class="active">साइन इन / Sign in</button>
+        <button type="button" id="mode-signup">खाता बनाएँ / Create account</button>
+      </div>
+      <form id="auth-form" class="portal-form">
+        <div class="portal-field full"><label for="auth-email">ईमेल / Email *</label><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="portal-field full"><label for="auth-password">पासवर्ड / Password *</label><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required></div>
+        <button id="auth-submit" class="button button-dark portal-field full" type="submit">साइन इन / Sign in</button>
+      </form>
+      <p id="auth-note" class="portal-note" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" class="portal-layout hidden">
+      <article class="portal-card">
+        <div class="portal-topline">
+          <div><span class="section-kicker">YOUR WORK PROFILE</span><small id="account-email"></small></div>
+          <button type="button" id="signout" class="button button-outline">साइन आउट / Sign out</button>
+        </div>
+        <h2>कामगार प्रोफ़ाइल</h2>
+        <p class="portal-muted">प्रोफ़ाइल जमा करने के बाद स्थानीय समन्वयक आपसे मिलकर जानकारी जाँचेगा। मंज़ूरी के बाद ही प्रोफ़ाइल सार्वजनिक होगी।</p>
+        <div class="portal-topline"><span>जाँच की स्थिति / Review status</span><span id="profile-status" class="portal-profile-status">प्रोफ़ाइल बनाएँ</span></div>
+        <form id="profile-form" class="portal-form">
+          <div class="portal-field full"><label for="profile-name">नाम / Name *</label><input id="profile-name" name="fullName" required maxlength="70" autocomplete="name"></div>
+          <div class="portal-field"><label for="profile-phone">भारतीय मोबाइल / Indian mobile *</label><input id="profile-phone" name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंक"></div>
+          <div class="portal-field"><label for="profile-service">काम / Service *</label><select id="profile-service" name="service" required></select></div>
+          <div class="portal-field"><label for="profile-area">इलाका / शहर *</label><input id="profile-area" name="area" required maxlength="100"></div>
+          <div class="portal-field"><label for="profile-pin">PIN code</label><input id="profile-pin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></div>
+          <div class="portal-field"><label for="profile-experience">अनुभव के साल / Years of experience</label><input id="profile-experience" name="experience" type="number" min="0" max="70" value="0"></div>
+          <div class="portal-field full"><label for="profile-bio">अपने काम के बारे में / About your work</label><textarea id="profile-bio" name="bio" maxlength="500"></textarea></div>
+          <label class="consent"><input id="profile-consent" type="checkbox" required><span>मैं सहमत हूँ कि मंज़ूरी के बाद मेरा नाम, काम और इलाका सार्वजनिक होगा। मेरा फ़ोन नंबर निजी रहेगा। / I agree that my name, service and area become public after approval; my phone stays private.</span></label>
+          <button id="profile-submit" class="button button-dark portal-field full" type="submit">प्रोफ़ाइल समीक्षा के लिए भेजें / Submit profile</button>
+        </form>
+        <p id="profile-note" class="portal-note" role="status" aria-live="polite"></p>
+      </article>
+      <article class="portal-card">
+        <span class="section-kicker">PRIVATE INBOX</span>
+        <h2>काम में रुचि के संदेश</h2>
+        <p class="portal-muted">यहाँ केवल आपके प्रोफ़ाइल पर आए संदेश दिखते हैं। संदेश भेजने वाले का मोबाइल सार्वजनिक नहीं होता।</p>
+        <div id="inbox-list"><div class="portal-inbox-empty">संदेश लोड हो रहे हैं…</div></div>
+        <p id="inbox-note" class="portal-note" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+  <footer class="portal-footer">काम शुरू करने से पहले काम और भुगतान की शर्तें साफ़ करें। · Agree on work and payment before starting.</footer>
+  <script src="supabase-config.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
