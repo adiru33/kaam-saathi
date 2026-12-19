@@ -1,0 +1,8 @@
+[functions.submit-listing]
+verify_jwt = false
+
+[functions.resolve-contact]
+verify_jwt = false
+
+[functions.admin-review]
+verify_jwt = true
