@@ -3,7 +3,7 @@
   "short_name": "कामसाथी",
   "description": "अपने इलाके में काम खोजें और कामगारों से जुड़ें।",
   "lang": "hi-IN",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f5f7f2",
   "theme_color": "#244b39",
