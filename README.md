@@ -6,8 +6,8 @@ A Hindi-first local work community for India. Workers can list their skills, hir
 
 - App: https://kaam-saathi-community-in.pages.dev
 - Public source: https://github.com/adiru33/kaam-saathi
-- Coordinator review page: https://kaam-saathi-community-in.pages.dev/admin.html
-- Vendor profile and inquiry inbox: https://kaam-saathi-community-in.pages.dev/account.html
+- Coordinator review page: https://kaam-saathi-community-in.pages.dev/admin
+- Vendor profile and inquiry inbox: https://kaam-saathi-community-in.pages.dev/account
 
 The public homepage currently includes sample listings for demonstration. New real profiles, jobs, and work stories are submitted for review before they appear publicly.
 
